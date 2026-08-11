@@ -1,0 +1,118 @@
+{
+  "info": {
+    "name": "FlowDesk ERP API Collection",
+    "description": "Postman Collection for FlowDesk ERP Mini Operations Portal",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@flowdesk.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": { "raw": "http://localhost:5000/api/auth/login", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "auth", "login"] }
+          }
+        },
+        {
+          "name": "Get Current User Me",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{jwt_token}}" }],
+            "url": { "raw": "http://localhost:5000/api/auth/me", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "auth", "me"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Get Customers List",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{jwt_token}}" }],
+            "url": { "raw": "http://localhost:5000/api/customers?page=1&limit=10", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "customers"] }
+          }
+        },
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Rajesh Singhania\",\n  \"mobile\": \"+91 98190 12345\",\n  \"email\": \"rajesh@singhaniatraders.com\",\n  \"business_name\": \"Singhania Industrial Traders\",\n  \"gst_number\": \"27AABCS99881Z4\",\n  \"customer_type\": \"WHOLESALE\",\n  \"address\": \"Plot 88 MIDC Thane, Maharashtra\",\n  \"status\": \"ACTIVE\",\n  \"notes\": \"Key wholesale buyer\"\n}"
+            },
+            "url": { "raw": "http://localhost:5000/api/customers", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "customers"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products & Inventory",
+      "item": [
+        {
+          "name": "Get Products",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{jwt_token}}" }],
+            "url": { "raw": "http://localhost:5000/api/products?page=1&limit=10", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "products"] }
+          }
+        },
+        {
+          "name": "Add Stock IN",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": \"prod-001\",\n  \"quantity_changed\": 25,\n  \"reason\": \"Purchase Shipment PO #9021\"\n}"
+            },
+            "url": { "raw": "http://localhost:5000/api/inventory/stock-in", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "inventory", "stock-in"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sales Challans",
+      "item": [
+        {
+          "name": "Create Draft Challan",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": \"cust-001\",\n  \"items\": [\n    { \"product_id\": \"prod-001\", \"quantity\": 5 }\n  ]\n}"
+            },
+            "url": { "raw": "http://localhost:5000/api/challans", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "challans"] }
+          }
+        },
+        {
+          "name": "Confirm Challan (Transactional Stock Deduction)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{jwt_token}}" }],
+            "url": { "raw": "http://localhost:5000/api/challans/:id/confirm", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "challans", ":id", "confirm"] }
+          }
+        }
+      ]
+    }
+  ]
+}
